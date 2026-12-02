@@ -1,4 +1,3 @@
-# Valeton GP-200 — Visual ROM Emulator
 # Valeton GP-200 ROM Emulator
 
 > Emulador visual desktop em tempo real para testar firmwares oficiais e customizados da pedaleira **Valeton GP-200 (NXP i.MX RT1062 — ARM Cortex-M7)** diretamente no PC antes de gravar no hardware.
@@ -15,9 +14,7 @@
 > **Projeto em fase BETA:** o **Valeton GP-200 ROM Emulator** (`valeton-gp-200-rom-emulator`) ainda está em desenvolvimento ativo. Alguns periféricos de hardware (como processamento de áudio DSP real e USB MIDI) são simulados/mockados e podem ocorrer comportamentos inesperados ou crashes em mods específicos.  
 > Encontrou um bug ou travamento? **[Abra uma Issue aqui](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues/new)** para ajudar a evoluir a ferramenta!
 
-<!-- Substitua pelo print da sua aplicação após subir a imagem em assets/preview.png -->
 ![Valeton GP-200 Visual ROM Emulator](assets/preview.png)
-<!-- ![Valeton GP-200 ROM Emulator](assets/preview.png) -->
 
 ---
 
