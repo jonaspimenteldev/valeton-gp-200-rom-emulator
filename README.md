@@ -1,77 +1,70 @@
 # Valeton GP-200 ROM Emulator
 
-> Emulador visual desktop em tempo real para testar firmwares oficiais e customizados da pedaleira **Valeton GP-200 (NXP i.MX RT1062 — ARM Cortex-M7)** diretamente no PC antes de gravar no hardware.
-> **Ferramenta voltada para desenvolvedores** de firmware, mods, patches e traduções da pedaleira **Valeton GP-200 (NXP i.MX RT1062 — ARM Cortex-M7)**. Execute, inspecione e valide ROMs oficiais ou customizadas diretamente no PC antes de gravar no hardware real.
+> **Developer-focused real-time desktop emulator** for testing, debugging, and validating official or custom **Valeton GP-200 (NXP i.MX RT1062 — ARM Cortex-M7)** firmwares, mods, patches, and translations directly on Windows before flashing to physical hardware.
 
 ![Status](https://img.shields.io/badge/Status-BETA-F59E0B?style=flat-square)
 ![Audience](https://img.shields.io/badge/Focus-Firmware%20Developers-8B5CF6?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0A84FF?style=flat-square)
 ![Target](https://img.shields.io/badge/Target-Valeton%20GP--200%20V1.8.2-22C55E?style=flat-square)
-![Distribution](https://img.shields.io/badge/Download-GitHub%20Releases-3B82F6?style=flat-square)
 ![Releases](https://img.shields.io/badge/Download-GitHub%20Releases-3B82F6?style=flat-square)
 
 > [!WARNING]
-> **Projeto em fase BETA:** o **Valeton GP-200 ROM Emulator** (`valeton-gp-200-rom-emulator`) ainda está em desenvolvimento ativo. Alguns periféricos de hardware (como processamento de áudio DSP real e USB MIDI) são simulados/mockados e podem ocorrer comportamentos inesperados ou crashes em mods específicos.  
-> Encontrou um bug ou travamento? **[Abra uma Issue aqui](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues/new)** para ajudar a evoluir a ferramenta!
+> **BETA Release:** **Valeton GP-200 ROM Emulator** (`valeton-gp-200-rom-emulator`) is still under active development. Certain hardware peripherals (such as real-time DSP audio processing and USB MIDI) are simulated/mocked, and unexpected behavior or crashes may occur with specific firmware mods.  
+> Found a bug or crash? **[Open an Issue here](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues/new)** to help improve the tool!
 
-![Valeton GP-200 Visual ROM Emulator](assets/preview.png)
+![Valeton GP-200 ROM Emulator](assets/preview.png)
 
 ---
 
-## Para quem é esta ferramenta?
+## Who Is This Tool For?
 
-O **Valeton GP-200 ROM Emulator** foi criado com foco na comunidade de **desenvolvedores e pesquisadores de reverse engineering** da GP-200:
+**Valeton GP-200 ROM Emulator** is built for **firmware developers and reverse-engineering researchers** working on the GP-200:
 
-- **Testar mods e patches de firmware com segurança:** valide alterações em Thumb-2/Cortex-M7, traduções de strings, novas telas e ajustes de lógica sem precisar fazer flash via USB na pedaleira a cada compilação.
-- **Inspecionar memória e registradores ao vivo:** acompanhe `PC`, `LR`, `SP`, `BPM Global`, `Preset BPM`, endereço de framebuffer `eLCDIF` e flags da struct `g_state` (`0x2025_F370`) em tempo real.
-- **Depurar eventos e periféricos:** visualize logs filtráveis de `Boot`, `MMIO`, `DSP`, `Input` e `Crash` diretamente no **Painel Dev**.
+- **Safely test firmware mods and patches:** validate Thumb-2/Cortex-M7 assembly edits, string translations, UI changes, and logic tweaks without flashing your physical unit over USB on every build.
+- **Inspect live CPU & RAM state:** monitor `PC`, `LR`, `SP`, `Global BPM`, `Preset BPM`, `eLCDIF` framebuffer address, and `g_state` (`0x2025_F370`) flags in real time.
+- **Debug events and peripherals:** view filterable `Boot`, `MMIO`, `DSP`, `Input`, and `Crash` logs directly inside the built-in **Dev Panel**.
 
 ---
 
 ## Download
 
-Baixe a versão mais recente (`.exe` portátil para Windows x64) na aba **[Releases](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/releases/latest)**:
+Download the latest portable Windows x64 `.exe` from the **[Releases](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/releases)** page:
 
-1. Baixe o arquivo `gp200-emu.exe` (ou `.zip`).
-2. Execute o aplicativo — **não precisa instalar nada**.
-3. Clique em **Abrir ROM** e selecione o arquivo de firmware `.bin` da Valeton GP-200 (ex.: `GP-200_USB_Firmware_V1.8.2.bin`).
-3. Clique em **Abrir ROM** e selecione o arquivo de firmware `.bin` da Valeton GP-200 (ex.: `GP-200_USB_Firmware_V1.8.2.bin` ou sua ROM customizada).
+1. Download `gp200-emu.exe` (or the `.zip` archive).
+2. Run the executable — **no installation required**.
+3. Click **Abrir ROM** (Open ROM) and select your Valeton GP-200 `.bin` firmware file (e.g., `GP-200_USB_Firmware_V1.8.2.bin` or your custom ROM).
 
-> **Importante:** Este projeto **não distribui** arquivos de firmware proprietários (`.bin`). Você deve obter o firmware oficial diretamente no site da Valeton ou utilizar sua própria ROM modificada.
 > [!IMPORTANT]
-> Este repositório **não distribui** arquivos de firmware proprietários (`.bin`). Você deve obter o firmware oficial diretamente no site da Valeton ou utilizar sua própria ROM modificada.
+> This repository **does not distribute** any proprietary firmware (`.bin`) files. You must obtain the official firmware directly from Valeton's website or provide your own modified ROM.
 
 ---
 
-## Principais Recursos
+## Key Features
 
-- **Execução real do firmware ARM Cortex-M7:** emula o bootloader e o aplicativo principal da GP-200 (FPU Cortex-M7, eLCDIF `480×272` ARGB8888, FlexSPI 8 MB NOR Flash virtual, SysTick, GPIO e fila de eventos de UI).
-- **Execução real do firmware ARM Cortex-M7:** emula o bootloader e o aplicativo principal da GP-200 (FPU Cortex-M7, eLCDIF `480×272` ARGB8888, FlexSPI 8 MB NOR Flash virtual, SysTick, GPIO e fila circular de eventos de UI em `0x803D_CE08`).
-- **Faceplate 3D interativo em tempo real:** tela LCD ao vivo, 8 footswitches com anéis de LED, 10 botões de módulo (`PRE` a `RVB`), 11 knobs/encoders (`PARA`, `MASTER`, `Quick 1–3`, seção de AMP) e pedal de expressão (`EXP 1/2`).
-- **Press-and-Hold fiel à pedaleira:**
-  - Segurar **`TAP`** por `0,6s` (ou clique direito) abre o **Afinador (Tuner)**.
-  - Segurar **`CTRL`** por `0,6s` (ou clique direito) abre o **Looper**.
-  - Segurar qualquer botão de módulo (`PRE..RVB`) alterna o bypass (`ON/OFF`).
-- **Banco de efeitos, presets e CABs virtuais:** pré-carrega o banco de efeitos da própria ROM, 128 presets de fábrica (`01-A` .. `32-D`) e 24 CABs virtuais (ou carrega um dump real de 8 MB da Flash NOR via `gp200_nvram.bin`).
-- **Painel Dev (lateral esquerdo, recolhível):** inspetor de registradores Cortex-M7 (`PC`, `LR`, `SP`), monitoramento de `BPM Global` / `Preset BPM` / flags de RAM (`0x2025_F370`), simulador de frequência do afinador e console de logs filtrável (`Boot`, `MMIO`, `DSP`, `Input`, `Crash`).
-- **Banco de efeitos, presets e CABs virtuais:** pré-carrega o banco de efeitos da própria ROM, 128 presets de fábrica (`01-A` .. `32-D`) e 24 CABs virtuais — ou carrega um dump real de 8 MB da Flash NOR via `gp200_nvram.bin`.
-- **Painel Dev (lateral esquerdo, recolhível):** inspetor Cortex-M7 & RAM, KPIs de BPM, simulador de frequência do afinador e console de logs virtualizado com filtros (`Boot`, `MMIO`, `DSP`, `Input`, `Crash`).
+- **Real ARM Cortex-M7 firmware execution:** emulates the GP-200 bootloader and main application (Cortex-M7 FPU, `eLCDIF` `480×272` ARGB8888 display, `FlexSPI` 8 MB virtual NOR Flash, `SysTick`, `GPIO`, and live UI event ring buffer at `0x803D_CE08`).
+- **Interactive 3D faceplate:** live LCD screen, 8 LED-ring footswitches, 10 module buttons (`PRE`–`RVB`), 11 knobs/encoders (`PARA`, `MASTER`, `Quick 1–3`, AMP section), and expression pedal (`EXP 1/2`).
+- **Authentic Press-and-Hold behavior:**
+  - Hold **`TAP`** for `0.6s` (or right-click) to enter **Tuner** mode.
+  - Hold **`CTRL`** for `0.6s` (or right-click) to enter **Looper** mode.
+  - Hold any module button (`PRE`–`RVB`) to toggle bypass (`ON/OFF`).
+- **Virtual effect DB, presets & CABs:** automatically populates the effect database from the ROM, 128 factory preset slots (`01-A` .. `32-D`), and 24 virtual CABs — or loads a real 8 MB NOR Flash dump via `gp200_nvram.bin`.
+- **Collapsible Dev Panel (left sidebar):** live Cortex-M7 & RAM inspector, BPM KPIs, mock tuner frequency slider (`Hz`), and virtualized log console (`Boot`, `MMIO`, `DSP`, `Input`, `Crash`).
 
 ---
 
-## Controles e Atalhos
+## Controls & Shortcuts
 
 ### Mouse
-| Controle | Ação |
+| Control | Action |
 | :--- | :--- |
-| **Footswitches (`BANK-`, `BANK+`, `CTRL`, `TAP`, `A`–`D`)** | Clique esquerdo = toque curto · Segurar `0,6s` ou clique direito = **Hold** |
-| **Botões de Módulo (`PRE`–`RVB`)** | Clique esquerdo = editar módulo · Segurar `0,6s` ou clique direito = **ON/OFF** |
-| **Knob `PARA`** | Arrastar verticalmente / scroll = girar · Clique esquerdo = confirmar/selecionar · Clique direito = Hold |
-| **Knobs (`Quick 1–3`, `VOLUME`..`TREBLE`, `MASTER`)** | Arrastar verticalmente ou scroll do mouse |
-| **Pedal de Expressão (`EXP`)** | Arrastar verticalmente ou scroll · Duplo clique = **Toe Switch** (`EXP 1` / `EXP 2`) |
+| **Footswitches (`BANK-`, `BANK+`, `CTRL`, `TAP`, `A`–`D`)** | Left-click = short press · Hold `0.6s` or right-click = **Hold** |
+| **Module Buttons (`PRE`–`RVB`)** | Left-click = edit module · Hold `0.6s` or right-click = **ON/OFF** |
+| **`PARA` Encoder** | Vertical drag / scroll = rotate · Left-click = confirm/select · Right-click = Hold |
+| **Knobs (`Quick 1–3`, `VOLUME`–`TREBLE`, `MASTER`)** | Vertical drag or mouse wheel |
+| **Expression Pedal (`EXP`)** | Vertical drag or mouse wheel · Double-click = **Toe Switch** (`EXP 1` / `EXP 2`) |
 
-### Teclado
-| Tecla | Footswitch |
+### Keyboard
+| Key | Footswitch |
 | :--- | :--- |
 | `1` / `2` | `BANK-` / `BANK+` |
 | `3` / `4` | `CTRL` / `TAP` |
@@ -79,26 +72,30 @@ Baixe a versão mais recente (`.exe` portátil para Windows x64) na aba **[Relea
 
 ---
 
-## Reportar Problemas e Sugestões (Issues)
+## Reporting Issues & Feedback
 
-Como a ferramenta está em **fase BETA**, o feedback de outros desenvolvedores é fundamental! Se você encontrar algum bug, crash de emulação, periférico não mapeado ou tiver ideias de recursos para depuração:
+Since this tool is currently in **BETA**, feedback from other firmware developers is highly appreciated! If you encounter a bug, emulation crash, unmapped peripheral, or have ideas for debugging features:
 
-- Abra uma **[Nova Issue](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues/new)** ou consulte as **[Issues abertas](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues)**.
-- Se possível, inclua na descrição:
-  1. Versão do emulador (tag da Release) e versão da ROM testada (ex.: `V1.8.2` stock ou mod específico).
-  2. Logs da aba **Crash** / **MMIO** do Painel Dev (incluindo `PC`, `LR`, `SP`).
-  3. Passos para reproduzir o problema (e print da tela, se ajudar).
-
----
-
-## Requisitos
-
-- **Sistema Operacional:** Windows 10 ou Windows 11 (64-bit)
-- **GPU:** Suporte a OpenGL 3.2+ (qualquer placa integrada moderna)
-- **Firmware:** Arquivo `.bin` compatível com a Valeton GP-200 (`V1.8.2`)
+- Open a **[New Issue](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues/new)** or browse **[existing Issues](https://github.com/jonaspimenteldev/valeton-gp-200-rom-emulator/issues)**.
+- Whenever possible, please include:
+  1. Emulator release tag (e.g., `v0.1.0-beta.1`) and tested ROM version (`V1.8.2` stock or specific mod).
+  2. Logs from the **Crash** / **MMIO** tabs in the Dev Panel (including `PC`, `LR`, `SP`).
+  3. Steps to reproduce (and a screenshot if helpful).
 
 ---
 
-## Aviso Legal
+## System Requirements
 
-Este é um projeto independente criado para fins educacionais, de pesquisa e desenvolvimento de mods de firmware. **Valeton** e **GP-200** são marcas registradas de seus respectivos proprietários. Nenhum arquivo binário ou firmware oficial é incluído ou distribuído neste repositório.
+- **OS:** Windows 10 or Windows 11 (64-bit)
+- **GPU:** OpenGL 3.2+ support (any modern integrated or dedicated GPU)
+- **Firmware:** Compatible Valeton GP-200 `.bin` firmware (`V1.8.2`)
+
+---
+
+## Legal Disclaimer
+
+This is an independent project created for educational, research, and custom firmware development purposes. **Valeton** and **GP-200** are registered trademarks of their respective owners. No official binary or proprietary firmware is included or distributed in this repository.
+
+---
+
+Developed by [@jonaspimenteldev](https://github.com/jonaspimenteldev)
